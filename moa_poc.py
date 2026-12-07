@@ -4,6 +4,7 @@
 # sudo apt install python3-openai
 
 import asyncio
+import os
 from openai import OpenAI
 from openai import AsyncOpenAI
 
@@ -19,10 +20,10 @@ async def talktollm(cl, pr):
     return completion
 
 async def main():
-    client1 = AsyncOpenAI(base_url="http://192.168.1.209:1234/v1", api_key="lm-studio")
-    client2 = AsyncOpenAI(base_url="http://192.168.1.183:1234/v1", api_key="lm-studio")
-    client3 = AsyncOpenAI(base_url="http://192.168.1.136:1234/v1", api_key="lm-studio")
-    agg = OpenAI(base_url="http://192.168.1.217:1234/v1", api_key="lm-studio")
+    client1 = AsyncOpenAI(base_url="http://192.168.1.209:1234/v1", api_key=os.environ.get("LM_STUDIO_API_KEY", "not-needed"))
+    client2 = AsyncOpenAI(base_url="http://192.168.1.183:1234/v1", api_key=os.environ.get("LM_STUDIO_API_KEY", "not-needed"))
+    client3 = AsyncOpenAI(base_url="http://192.168.1.136:1234/v1", api_key=os.environ.get("LM_STUDIO_API_KEY", "not-needed"))
+    agg = OpenAI(base_url="http://192.168.1.217:1234/v1", api_key=os.environ.get("LM_STUDIO_API_KEY", "not-needed"))
 
     prompt = input(">> ")
 

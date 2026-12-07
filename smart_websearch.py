@@ -21,6 +21,7 @@
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 # DAMAGE.
 
+import os
 import requests
 import urllib.parse
 import json
@@ -87,7 +88,7 @@ print("Init ChatGPT...")
 # gpt-4
 # gpt-4-1106-preview
 # gpt-3.5-turbo (gpt-3.5-turbo-0613)
-chat_model = ChatOpenAI(model_name="gpt-3.5-turbo", openai_api_key="KEY-HERE")
+chat_model = ChatOpenAI(model_name="gpt-3.5-turbo", openai_api_key=os.environ.get("OPENAI_API_KEY"))
 
 print("Fetch first web page and create summary...")
 sum1 = fetch_content_make_summary(url1)
