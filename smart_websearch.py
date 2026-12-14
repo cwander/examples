@@ -68,7 +68,7 @@ print("Searching...")
 url = "https://api.search.brave.com/res/v1/web/search?result_filter=web&q=" + terms
 headers = {
     'Accept': 'application/json',
-    "X-Subscription-Token": 'TOKEN-HERE'
+    "X-Subscription-Token": os.environ.get("BRAVE_API_KEY")
 }
 response = make_request_with_headers(url, headers)
 
